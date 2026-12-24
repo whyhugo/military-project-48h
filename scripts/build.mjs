@@ -78,9 +78,9 @@ async function build() {
 <title>${esc(data.title)}｜斷線 48 小時</title>
 <meta name="description" content="一位大學生在原因不明的停電與斷網中度過 48 小時：6 幕 AI 圖文策展，對照全民安全指引的準備方法。">
 <meta name="color-scheme" content="dark light">
-<link rel="canonical" href="${esc(SITE)}">
+<link rel="canonical" href="${esc(SITE)}midterm">
 <meta property="og:type" content="website">
-<meta property="og:url" content="${esc(SITE)}">
+<meta property="og:url" content="${esc(SITE)}midterm">
 <meta property="og:title" content="${esc(data.title)}">
 <meta property="og:description" content="一位大學生在原因不明的停電與斷網中度過 48 小時：6 幕 AI 圖文策展，對照全民安全指引的準備方法。">
 <link rel="preconnect" href="https://fonts.googleapis.com">

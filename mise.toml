@@ -15,8 +15,8 @@ WRANGLER_LOG_PATH = "{{config_root}}/.cache/wrangler-logs"
 _.path = ["{{config_root}}/node_modules/.bin"]
 
 [tasks.build]
-description = "產生 web/index.html、output/handbook.pdf，並打包 output/submission/（Cloudflare 直接發布這個資料夾）"
-run = "node scripts/build.mjs && node scripts/pdf.mjs && node scripts/package.mjs"
+description = "產生期中、期末的網頁與 PDF（含學號的繳交版在 output/private/），並打包 output/submission/（Cloudflare 直接發布這個資料夾）"
+run = "npm run build"
 
 [tasks.qa]
 description = "A8 檢查：內容規則、網頁與 PDF 文字一致、離線開啟"
@@ -25,4 +25,5 @@ run = [
   "uv run --no-project --with pypdfium2 python -I scripts/qa_content.py",
   "node scripts/qa_offline.mjs",
   "node scripts/qa_scrollback.mjs",
+  "node scripts/qa_final.mjs",
 ]
