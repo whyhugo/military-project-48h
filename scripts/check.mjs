@@ -42,6 +42,29 @@ const statement = existsSync(new URL("content/ai-statement.md", root)) ? read("c
 if (!statement) fail("缺 content/ai-statement.md");
 for (const w of ["Claude", "Gemini", "提示詞範例"]) if (statement && !statement.includes(w)) fail(`AI 使用聲明缺「${w}」`);
 
+// 期末：選項、結局與個資
+const { max, endings } = JSON.parse(read("content/endings.json"));
+const play = scenes.filter((s) => s.choices.length);
+if (play.length !== 5) fail(`應有 5 幕可以選擇，實際 ${play.length}`);
+const seen = [];
+play.forEach((s) => {
+  const scores = s.choices.map((c) => c.score).sort().join("");
+  if (scores !== "012") fail(`${s.id} 三個選項的分數應為 0、1、2，實際 ${scores}`);
+  if (!s.choices.some((c) => c.id === s.midterm)) fail(`${s.id} 的 midterm 不是有效選項`);
+  if (!/p\.\d+/.test(s.guide.pages)) fail(`${s.id} 的指引對照缺頁碼`);
+  for (const c of s.choices) {
+    if (c.next !== scenes[scenes.indexOf(s) + 1].id) fail(`${s.id}/${c.id} 的 next 接錯幕`);
+    if (c.echo && !seen.includes(c.echo.when)) fail(`${s.id}/${c.id} 的 echo 指向前面沒有的選項 ${c.echo.when}`);
+  }
+  seen.push(...s.choices.map((c) => c.id));
+});
+if (max !== play.length * 2) fail("endings.json 的 max 和幕數不符");
+const finalText = JSON.stringify([play.map((s) => [s.situation, s.question, s.guide, s.choices]), endings]) + read("content/final-ai-statement.md");
+for (const w of banned) if (finalText.includes(w)) fail(`期末內容出現禁用詞「${w}」`);
+for (const t of JSON.parse(read("content/playtests.json"))) {
+  for (const s of play) if (!s.choices.some((c) => c.id === t.choices?.[s.id])) fail(`試玩紀錄「${t.who}」的 ${s.id} 不是有效選項`);
+}
+
 if (errors.length) {
   console.error(errors.map((e) => `✗ ${e}`).join("\n"));
   process.exit(1);
