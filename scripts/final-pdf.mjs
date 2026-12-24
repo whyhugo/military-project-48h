@@ -1,6 +1,6 @@
 // 期末 PDF 的版面（A4 橫式）。identity.showId 為真時是繳交用草稿：印學號，並標出待補的地方。
 import { read, SITE, siteLabel, REPO, repoLabel, esc, linkText, icon, introSvg, collectSources } from "./lib.mjs";
-import { TITLE, LIGHT, endings, max, playtests, author, hasReflection, reflection, midReflection, play, last, statement, endingOf, labelOf, midtermEnding, introTitles, compareTable } from "./final-data.mjs";
+import { TITLE, LIGHT, endings, max, playtests, playtestNotes, playtestTitle, author, hasReflection, reflection, midReflection, play, last, statement, endingOf, labelOf, midtermEnding, introTitles, compareTable } from "./final-data.mjs";
 
 const byId = Object.fromEntries(endings.map((e) => [e.id, e]));
 
@@ -13,7 +13,7 @@ export function printHtml(images, qr, identity) {
 
   // 繳交草稿會標出待補的頁；公開版直接略過還沒有內容的頁
   if (hasReflection || identity.showId) add("sheet--closing", "day", `<h2>期末反思</h2><div class="prose">${reflection || missing("期末反思（content/final-reflection.md）")}</div>`);
-  if (playtests.length || identity.showId) add("sheet--closing", "day", `<h2>試玩紀錄</h2><div>${playtests.length ? playtestTable() : missing("3 人試玩紀錄（content/playtests.json）")}</div>`);
+  if (playtests.length || identity.showId) add("sheet--closing", "day", `<h2>${playtestTitle}</h2><div>${playtests.length ? playtestTable() : missing("3 人試玩紀錄（content/playtests.json）")}</div>`);
   add("sheet--closing", "day", `<h2>從期中到期末</h2><div>${compareTable()}</div>`);
   play.forEach((s, i) => add("sheet--choice", LIGHT[s.id], `
     <div>
@@ -56,6 +56,6 @@ ${sheets.map((s, i) => `<section class="sheet ${s.cls}" data-light="${s.light}">
 </body></html>`;
 }
 
-const playtestTable = () => `<table class="table"><thead><tr><th>試玩者</th>${play.map((s) => `<th>${esc(s.time)}</th>`).join("")}<th>結局</th></tr></thead><tbody>${playtests
+const playtestTable = () => `<p class="pt-intro">${esc(playtestNotes.intro)}</p><table class="table"><thead><tr><th>試玩者</th>${play.map((s) => `<th>${esc(s.time)}</th>`).join("")}<th>結局</th></tr></thead><tbody>${playtests
   .map((t) => `<tr><th>${esc(t.who)}</th>${play.map((s) => `<td>${esc(labelOf(s, t.choices[s.id]))}</td>`).join("")}<td>${esc(endingOf(t.choices).title)}</td></tr>`).join("")}</tbody></table>
-  <div class="quotes">${playtests.map((t) => `<div><b>${esc(t.who)}</b>${t.quote ? `<p>「${esc(t.quote)}」</p>` : ""}${t.observed ? `<p class="observed">${esc(t.observed)}</p>` : ""}</div>`).join("")}</div>`;
+  <div class="quotes">${playtests.map((t) => `<div><b>${esc(t.who)}</b>${t.quote ? `<p>「${esc(t.quote)}」</p>` : ""}${t.observed ? `<p class="observed">${esc(t.observed)}</p>` : ""}</div>`).join("")}</div><div class="changes"><h3>試玩後改了什麼</h3><ul>${playtestNotes.changes.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>`;
