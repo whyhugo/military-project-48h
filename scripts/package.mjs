@@ -2,7 +2,8 @@
 import { copyFileSync, mkdirSync, rmSync, statSync } from "node:fs";
 
 const root = new URL("..", import.meta.url);
-const files = [["web/index.html", "index.html"], ["output/handbook.pdf", "handbook.pdf"]];
+// 首頁是期末互動版；期中版保留在 midterm.html。含學號的繳交用 PDF 在 output/private/，不放進來。
+const files = [["web/final.html", "index.html"], ["output/final-report.pdf", "report.pdf"], ["web/index.html", "midterm.html"], ["output/handbook.pdf", "handbook.pdf"]];
 for (const dir of ["output/submission/"]) {
   rmSync(new URL(dir, root), { recursive: true, force: true });
   mkdirSync(new URL(dir, root), { recursive: true });

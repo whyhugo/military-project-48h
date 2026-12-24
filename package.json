@@ -8,7 +8,7 @@
   },
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs && node scripts/pdf.mjs && node scripts/package.mjs",
+    "build": "node scripts/build.mjs && node scripts/build-final.mjs && node scripts/pdf.mjs && node scripts/pdf.mjs .cache/print/final.html output/final-report.pdf && node scripts/pdf.mjs .cache/print/final-submit.html output/private/final-report-submit.pdf && node scripts/package.mjs",
     "check": "node scripts/check.mjs"
   },
   "devDependencies": {

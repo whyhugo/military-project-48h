@@ -1,14 +1,16 @@
-// A7：把 .cache/print/handbook.html 輸出成 A4 橫式 output/handbook.pdf。先跑 scripts/build.mjs。
+// 把 .cache/print/ 的版面輸出成 A4 橫式 PDF。先跑 scripts/build.mjs 或 scripts/build-final.mjs。
+// 用法：node scripts/pdf.mjs [版面.html 輸出.pdf]；不帶參數時輸出期中 output/handbook.pdf。
 // 需要本機 Chrome；路徑可用 CHROME_PATH 指定。
 import { existsSync, mkdirSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 
 const root = new URL("..", import.meta.url);
-const src = new URL(".cache/print/handbook.html", root);
-const out = new URL("output/handbook.pdf", root);
+const [srcName = ".cache/print/handbook.html", outName = "output/handbook.pdf"] = process.argv.slice(2);
+const src = new URL(srcName, root);
+const out = new URL(outName, root);
 const chrome = [process.env.CHROME_PATH, "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"].find((p) => p && existsSync(p));
-if (!existsSync(src)) throw new Error("找不到 .cache/print/handbook.html，先跑 node scripts/build.mjs");
+if (!existsSync(src)) throw new Error(`找不到 ${srcName}，先跑對應的 build 腳本`);
 if (!chrome) throw new Error("找不到 Chrome，請設定 CHROME_PATH");
 
 const browser = await puppeteer.launch({ executablePath: chrome, headless: true, args: process.env.CI ? ["--no-sandbox"] : [] });
@@ -30,10 +32,10 @@ if (cover.titles.some((o) => o < 1) || (cover.overlay !== null && cover.overlay 
   throw new Error(`封面不是開場的最後一格：片名不透明度 ${cover.titles.join("、")}，遮罩 ${cover.overlay}`);
 }
 const fonts = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family));
-mkdirSync(new URL("output/", root), { recursive: true });
+mkdirSync(new URL(".", out), { recursive: true });
 await page.pdf({ path: fileURLToPath(out), width: "297mm", height: "210mm", printBackground: true, preferCSSPageSize: true });
 await browser.close();
 
 const mb = statSync(out).size / 1024 / 1024;
-console.log(`✓ output/handbook.pdf ${mb.toFixed(2)} MB（字體：${[...new Set(fonts)].join("、") || "未載入 Google Fonts，改用系統字體"}）`);
+console.log(`✓ ${outName} ${mb.toFixed(2)} MB（字體：${[...new Set(fonts)].join("、") || "未載入 Google Fonts，改用系統字體"}）`);
 if (mb >= 20) { console.error("✗ PDF 超過 20 MB"); process.exit(1); }

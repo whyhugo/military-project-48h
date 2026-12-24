@@ -4,8 +4,40 @@
     {
       "name": "handbook",
       "runtimeExecutable": "mise",
-      "runtimeArgs": ["exec", "--", "uv", "run", "--no-project", "python", "-m", "http.server", "4848", "--bind", "127.0.0.1", "--directory", "web"],
+      "runtimeArgs": [
+        "exec",
+        "--",
+        "uv",
+        "run",
+        "--no-project",
+        "python",
+        "-m",
+        "http.server",
+        "4848",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "web"
+      ],
       "port": 4848
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "MISE_DISABLE_TOOLS=uv",
+        "mise",
+        "exec",
+        "--",
+        "npx",
+        "wrangler",
+        "dev",
+        "--ip",
+        "127.0.0.1",
+        "--port",
+        "4849"
+      ],
+      "port": 4849
     }
   ]
 }
