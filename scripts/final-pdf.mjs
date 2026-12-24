@@ -30,7 +30,7 @@ export function printHtml(images, qr, identity) {
     </div>`));
   add("sheet--endings", "dawn", `<header class="s-head"><time>${esc(last.time)}</time><h2>三種結局</h2></header>
     <div class="endings">${endings.map((e) => `<article><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p><h4>現在就能做的三件事</h4><ol>${e.next_steps.map((n) => `<li>${esc(n.text)}${n.pages ? `<small>指引 ${esc(n.pages)}</small>` : ""}</li>`).join("")}</ol></article>`).join("")}</div>
-    <p class="scoring">五次選擇各記 0 到 2 分，滿分 ${max} 分：${byId.calm.min} 分以上是從容應對，${byId.barely.min} 到 ${byId.calm.min - 1} 分是勉強度過，其餘是手忙腳亂。遊戲裡不顯示分數，因為重點是每次選擇之後的對照。把期中版主角的五個選擇放進來算，他走到的結局是「${esc(midtermEnding)}」。</p>`);
+    <p class="scoring">五次選擇各記 0 到 2 分，滿分 ${max} 分：${byId.calm.min} 分以上是從容應對，${byId.barely.min} 到 ${byId.calm.min - 1} 分是勉強度過，其餘是手忙腳亂。遊戲裡不會顯示分數。把期中版主角的五個選擇放進來算，他走到的結局是「${esc(midtermEnding)}」。</p>`);
   add("sheet--closing", "day", `<h2>期中反思</h2><div class="prose">${midReflection}</div>`);
   add("sheet--closing sheet--statement", "day", `<h2>AI 使用聲明</h2><div class="prose">${statement}</div>`);
   add("sheet--closing", "day", `<h2>參考資料</h2><div><ol class="refs">${refs.map((r) => `<li><a href="${esc(r.url)}">${linkText(r.title)}</a><small>${esc(r.url)}</small></li>`).join("")}</ol>
