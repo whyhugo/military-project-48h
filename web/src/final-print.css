@@ -50,3 +50,4 @@
 .changes ul { margin: 1.6mm 0 0; padding-left: 1.2em; }
 .pt-intro + .table tbody th { white-space: normal; width: 34mm; }
 .pt-intro + .table td:last-child { white-space: nowrap; }
+.sheet--reflection .prose { font-size: 10pt; line-height: 1.8; max-width: 180mm; }

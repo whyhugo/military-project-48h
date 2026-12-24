@@ -1,6 +1,6 @@
 // 期末 PDF 的版面（A4 橫式）。identity.showId 為真時是繳交用草稿：印學號，並標出待補的地方。
 import { read, SITE, siteLabel, REPO, repoLabel, esc, linkText, icon, introSvg, collectSources } from "./lib.mjs";
-import { TITLE, LIGHT, endings, max, playtests, playtestNotes, playtestTitle, author, hasReflection, reflection, midReflection, play, last, statement, endingOf, labelOf, midtermEnding, introTitles, compareTable } from "./final-data.mjs";
+import { TITLE, LIGHT, endings, max, playtests, playtestNotes, playtestTitle, author, hasReflection, reflection, midReflection, play, last, statement, endingOf, labelOf, midtermEnding, introTitles, compareTable, courseTable } from "./final-data.mjs";
 
 const byId = Object.fromEntries(endings.map((e) => [e.id, e]));
 
@@ -12,7 +12,8 @@ export function printHtml(images, qr, identity) {
   const webCard = (note) => `<a class="web-card" href="${esc(SITE)}"><span class="web-card__qr" aria-hidden="true">${qr}</span><span class="web-card__text"><strong>掃描或點選，自己選一次</strong><span>${note}</span><span class="web-card__url">${esc(siteLabel)}</span></span></a>`;
 
   // 繳交草稿會標出待補的頁；公開版直接略過還沒有內容的頁
-  if (hasReflection || identity.showId) add("sheet--closing", "day", `<h2>期末反思</h2><div class="prose">${reflection || missing("期末反思（content/final-reflection.md）")}</div>`);
+  if (hasReflection || identity.showId) add("sheet--closing sheet--reflection", "day", `<h2>期末反思</h2><div class="prose">${reflection || missing("期末反思（content/final-reflection.md）")}</div>`);
+  add("sheet--closing", "day", `<h2>和課程的連結</h2><div>${courseTable()}</div>`);
   if (playtests.length || identity.showId) add("sheet--closing", "day", `<h2>${playtestTitle}</h2><div>${playtests.length ? playtestTable() : missing("3 人試玩紀錄（content/playtests.json）")}</div>`);
   add("sheet--closing", "day", `<h2>從期中到期末</h2><div>${compareTable()}</div>`);
   play.forEach((s, i) => add("sheet--choice", LIGHT[s.id], `
