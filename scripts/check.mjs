@@ -64,6 +64,14 @@ for (const w of banned) if (finalText.includes(w)) fail(`期末內容出現禁�
 for (const t of JSON.parse(read("content/playtests.json"))) {
   for (const s of play) if (!s.choices.some((c) => c.id === t.choices?.[s.id])) fail(`試玩紀錄「${t.who}」的 ${s.id} 不是有效選項`);
 }
+// 學號只能出現在 output/private/
+const localFile = new URL("content/author.local.json", root);
+if (existsSync(localFile)) {
+  const { studentId } = JSON.parse(readFileSync(localFile, "utf8"));
+  for (const f of ["web/final.html", "web/index.html", "content/author.json", ".cache/print/final.html"]) {
+    if (studentId && existsSync(new URL(f, root)) && read(f).includes(studentId)) fail(`${f} 含有學號，不能公開`);
+  }
+}
 
 if (errors.length) {
   console.error(errors.map((e) => `✗ ${e}`).join("\n"));

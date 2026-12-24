@@ -21,3 +21,7 @@ web/.hallmark/
 # 期末頁面由 npm run build 產生，發布用的那份在 output/submission/
 web/final.html
 output/final-report.pdf
+
+# 個資：學號只留在本機，繳交用 PDF 也不進版控（repo 與網站是公開的）
+content/author.local.json
+output/private/
