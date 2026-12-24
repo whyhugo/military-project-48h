@@ -27,6 +27,7 @@
 .options { list-style: none; margin: 0; padding: 0; }
 .options li { padding: 3.2mm 0; border-top: 0.5pt solid color-mix(in oklab, var(--color-rule) 60%, transparent); }
 .options strong { font-size: 11pt; }
+.options strong .icon { margin-right: 2mm; vertical-align: -0.15em; color: var(--color-muted); }
 .options p { margin-top: 1mm; font-size: 9.5pt; line-height: 1.7; color: var(--color-ink-2); }
 .options .echo { font-size: 8.5pt; color: var(--color-muted); }
 .mine { padding-top: 3.2mm; border-top: 0.8pt solid var(--color-accent); font-size: 9.5pt; line-height: 1.7; }

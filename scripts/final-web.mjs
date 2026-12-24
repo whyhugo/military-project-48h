@@ -19,7 +19,7 @@ const stepHtml = (s, img) => `
         <div class="play__panel">
           <h3 class="play__question" id="${s.id}-q">${esc(s.question)}</h3>
           <ul class="choices">${s.choices.map((c) => `
-            <li data-id="${c.id}"><button type="button" class="choice"><span>${esc(c.label)}</span>${icon("check")}</button></li>`).join("")}
+            <li data-id="${c.id}"><button type="button" class="choice">${icon(c.icon)}<span>${esc(c.label)}</span>${icon("check")}</button></li>`).join("")}
           </ul>
           <div class="result">${s.choices.map((c) => `
             <div class="outcome" data-for="${c.id}" tabindex="-1"><p>${esc(c.outcome)}</p>${c.echo ? `<p class="echo" data-when="${c.echo.when}" hidden>${esc(c.echo.text)}</p>` : ""}</div>`).join("")}

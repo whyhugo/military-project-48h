@@ -21,13 +21,14 @@ button.start { padding: 0; border: 0; background: none; cursor: pointer; }
 .choices { list-style: none; margin: 0; padding: 0; border-bottom: var(--rule-hair) solid color-mix(in oklab, var(--color-rule) 55%, transparent); }
 .choices li { border-top: var(--rule-hair) solid color-mix(in oklab, var(--color-rule) 55%, transparent); }
 .choice { display: flex; align-items: center; gap: var(--space-md); width: 100%; min-height: 72px; padding: var(--space-md) 0; border: 0; background: none; color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-lead); font-weight: 700; line-height: 1.55; text-align: left; cursor: pointer; }
-.choice .icon { color: var(--color-accent); opacity: 0; }
+.choice .icon { width: 1.35em; height: 1.35em; color: var(--color-muted); }
+.choice .icon-check { color: var(--color-accent); opacity: 0; }
 .choice span { flex: 1; min-width: 0; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
 .choice:hover:not(:disabled) span { text-decoration-color: var(--color-accent); }
 .choice:active:not(:disabled) { color: var(--color-accent); }
 .choice:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .choice:disabled { cursor: default; }
-.is-picked .choice .icon { opacity: 1; }
+.is-picked .choice .icon-check { opacity: 1; }
 .is-answered .choices li:not(.is-picked) { display: none; }
 
 .result { display: grid; gap: var(--space-lg); padding-top: var(--space-lg); }

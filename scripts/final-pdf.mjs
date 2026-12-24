@@ -24,7 +24,7 @@ export function printHtml(images, qr, identity) {
     </div>
     <div>
       <h3 class="question">${esc(s.question)}</h3>
-      <ol class="options">${s.choices.map((c) => `<li><strong>${esc(c.label)}</strong><p>${esc(c.outcome)}</p>${c.echo ? `<p class="echo">如果前面選了「${esc(play.flatMap((x) => x.choices).find((x) => x.id === c.echo.when).label)}」：${esc(c.echo.text)}</p>` : ""}</li>`).join("")}</ol>
+      <ol class="options">${s.choices.map((c) => `<li><strong>${icon(c.icon)}${esc(c.label)}</strong><p>${esc(c.outcome)}</p>${c.echo ? `<p class="echo">如果前面選了「${esc(play.flatMap((x) => x.choices).find((x) => x.id === c.echo.when).label)}」：${esc(c.echo.text)}</p>` : ""}</li>`).join("")}</ol>
       <p class="mine"><b>期中版的我選了「${esc(labelOf(s, s.midterm))}」。</b>${esc(s.midterm_why)}</p>
     </div>`));
   add("sheet--endings", "dawn", `<header class="s-head"><time>${esc(last.time)}</time><h2>三種結局</h2></header>
