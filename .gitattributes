@@ -1,0 +1,4 @@
+# 建置產物：GitHub 的 diff 會自動收合
+output/** linguist-generated=true
+web/index.html linguist-generated=true
+package-lock.json linguist-generated=true
