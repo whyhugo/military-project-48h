@@ -83,8 +83,10 @@ export async function embedImage(file) {
 }
 
 // 開場 SVG：把它內部的 class、id、keyframes 加上前綴，避免和頁面樣式互相干擾
-export function introSvg() {
+// titles 可替換片名三行文字（期末版沿用同一支動畫）
+export function introSvg(titles = {}) {
   let svg = read("motion/intro.svg");
+  for (const [from, to] of Object.entries(titles)) svg = svg.replaceAll(from, to);
   const classes = ["sky", "flash", "hero", "halo", "nosvc", "t1", "t2", "t3", "ui"];
   const frames = ["flick", "cut", "dim", "flash", "fadein", "appear", "pulse", "bar"];
   for (const k of frames) svg = svg.replace(new RegExp(`(@keyframes |animation:)${k}\\b`, "g"), `$1iv-k-${k}`);

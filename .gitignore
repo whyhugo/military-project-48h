@@ -17,3 +17,7 @@ web/.hallmark/
 .impeccable/review/
 .impeccable/hook.cache.json
 .wrangler/
+
+# 期末頁面由 npm run build 產生，發布用的那份在 output/submission/
+web/final.html
+output/final-report.pdf
