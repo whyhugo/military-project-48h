@@ -1,6 +1,6 @@
 // 期末 PDF 的版面（A4 橫式）。identity.showId 為真時是繳交用草稿：印學號，並標出待補的地方。
 import { read, SITE, siteLabel, REPO, repoLabel, esc, linkText, icon, introSvg, collectSources } from "./lib.mjs";
-import { TITLE, LIGHT, endings, max, playtests, author, hasReflection, reflection, midReflection, play, last, statement, endingOf, labelOf, midtermEnding, introTitles, compareTable } from "./final-data.mjs";
+import { TITLE, LIGHT, endings, max, playtests, playtestNotes, playtestTitle, author, hasReflection, reflection, midReflection, play, last, statement, endingOf, labelOf, midtermEnding, introTitles, compareTable, courseTable } from "./final-data.mjs";
 
 const byId = Object.fromEntries(endings.map((e) => [e.id, e]));
 
@@ -12,8 +12,9 @@ export function printHtml(images, qr, identity) {
   const webCard = (note) => `<a class="web-card" href="${esc(SITE)}"><span class="web-card__qr" aria-hidden="true">${qr}</span><span class="web-card__text"><strong>掃描或點選，自己選一次</strong><span>${note}</span><span class="web-card__url">${esc(siteLabel)}</span></span></a>`;
 
   // 繳交草稿會標出待補的頁；公開版直接略過還沒有內容的頁
-  if (hasReflection || identity.showId) add("sheet--closing", "day", `<h2>期末反思</h2><div class="prose">${reflection || missing("期末反思（content/final-reflection.md）")}</div>`);
-  if (playtests.length || identity.showId) add("sheet--closing", "day", `<h2>試玩紀錄</h2><div>${playtests.length ? playtestTable() : missing("3 人試玩紀錄（content/playtests.json）")}</div>`);
+  if (hasReflection || identity.showId) add("sheet--closing sheet--reflection", "day", `<h2>期末反思</h2><div class="prose">${reflection || missing("期末反思（content/final-reflection.md）")}</div>`);
+  add("sheet--closing", "day", `<h2>和課程的連結</h2><div>${courseTable()}</div>`);
+  if (playtests.length || identity.showId) add("sheet--closing", "day", `<h2>${playtestTitle}</h2><div>${playtests.length ? playtestTable() : missing("3 人試玩紀錄（content/playtests.json）")}</div>`);
   add("sheet--closing", "day", `<h2>從期中到期末</h2><div>${compareTable()}</div>`);
   play.forEach((s, i) => add("sheet--choice", LIGHT[s.id], `
     <div>
@@ -29,7 +30,7 @@ export function printHtml(images, qr, identity) {
     </div>`));
   add("sheet--endings", "dawn", `<header class="s-head"><time>${esc(last.time)}</time><h2>三種結局</h2></header>
     <div class="endings">${endings.map((e) => `<article><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p><h4>現在就能做的三件事</h4><ol>${e.next_steps.map((n) => `<li>${esc(n.text)}${n.pages ? `<small>指引 ${esc(n.pages)}</small>` : ""}</li>`).join("")}</ol></article>`).join("")}</div>
-    <p class="scoring">五次選擇各記 0 到 2 分，滿分 ${max} 分：${byId.calm.min} 分以上是從容應對，${byId.barely.min} 到 ${byId.calm.min - 1} 分是勉強度過，其餘是手忙腳亂。遊戲裡不顯示分數，因為重點是每次選擇之後的對照。把期中版主角的五個選擇放進來算，他走到的結局是「${esc(midtermEnding)}」。</p>`);
+    <p class="scoring">五次選擇各記 0 到 2 分，滿分 ${max} 分：${byId.calm.min} 分以上是從容應對，${byId.barely.min} 到 ${byId.calm.min - 1} 分是勉強度過，其餘是手忙腳亂。遊戲裡不會顯示分數。把期中版主角的五個選擇放進來算，他走到的結局是「${esc(midtermEnding)}」。</p>`);
   add("sheet--closing", "day", `<h2>期中反思</h2><div class="prose">${midReflection}</div>`);
   add("sheet--closing sheet--statement", "day", `<h2>AI 使用聲明</h2><div class="prose">${statement}</div>`);
   add("sheet--closing", "day", `<h2>參考資料</h2><div><ol class="refs">${refs.map((r) => `<li><a href="${esc(r.url)}">${linkText(r.title)}</a><small>${esc(r.url)}</small></li>`).join("")}</ol>
@@ -56,6 +57,6 @@ ${sheets.map((s, i) => `<section class="sheet ${s.cls}" data-light="${s.light}">
 </body></html>`;
 }
 
-const playtestTable = () => `<table class="table"><thead><tr><th>試玩者</th>${play.map((s) => `<th>${esc(s.time)}</th>`).join("")}<th>結局</th></tr></thead><tbody>${playtests
+const playtestTable = () => `<p class="pt-intro">${esc(playtestNotes.intro)}</p><table class="table"><thead><tr><th>試玩者</th>${play.map((s) => `<th>${esc(s.time)}</th>`).join("")}<th>結局</th></tr></thead><tbody>${playtests
   .map((t) => `<tr><th>${esc(t.who)}</th>${play.map((s) => `<td>${esc(labelOf(s, t.choices[s.id]))}</td>`).join("")}<td>${esc(endingOf(t.choices).title)}</td></tr>`).join("")}</tbody></table>
-  <div class="quotes">${playtests.map((t) => `<div><b>${esc(t.who)}</b>${t.quote ? `<p>「${esc(t.quote)}」</p>` : ""}${t.observed ? `<p class="observed">${esc(t.observed)}</p>` : ""}</div>`).join("")}</div>`;
+  <div class="quotes">${playtests.map((t) => `<div><b>${esc(t.who)}</b>${t.quote ? `<p>「${esc(t.quote)}」</p>` : ""}${t.observed ? `<p class="observed">${esc(t.observed)}</p>` : ""}</div>`).join("")}</div><div class="changes"><h3>試玩後改了什麼</h3><ul>${playtestNotes.changes.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>`;

@@ -44,3 +44,10 @@
 .endings li { margin-top: 1.4mm; }
 .endings small { display: block; font-size: 7.5pt; color: var(--color-muted); }
 .scoring { margin-top: 9mm; font-size: 8.5pt; line-height: 1.7; color: var(--color-muted); max-width: 190mm; }
+.pt-intro { margin-bottom: 4mm; font-size: 9pt; line-height: 1.7; }
+.changes { margin-top: 6mm; font-size: 9pt; line-height: 1.7; }
+.changes h3 { font-size: 11pt; }
+.changes ul { margin: 1.6mm 0 0; padding-left: 1.2em; }
+.pt-intro + .table tbody th { white-space: normal; width: 34mm; }
+.pt-intro + .table td:last-child { white-space: nowrap; }
+.sheet--reflection .prose { font-size: 10pt; line-height: 1.8; max-width: 180mm; }

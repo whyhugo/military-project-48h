@@ -7,6 +7,11 @@ export const [TITLE_A, TITLE_B] = TITLE.split("：");
 export const { endings, max } = JSON.parse(read("content/endings.json"));
 const compare = JSON.parse(read("content/compare.json"));
 export const playtests = JSON.parse(read("content/playtests.json"));
+const course = JSON.parse(read("content/course.json"));
+export const courseTable = () => `<table class="table"><thead><tr><th scope="col">作品</th><th scope="col">課堂</th><th scope="col">對應的內容</th></tr></thead><tbody>${course
+  .map((c) => `<tr><th scope="row">${esc(c.part)}</th><td data-th="課堂">${esc(c.lecture)}</td><td data-th="對應的內容">${esc(c.point)}</td></tr>`).join("")}</tbody></table>`;
+export const playtestNotes = JSON.parse(read("content/playtest-notes.json"));
+export const playtestTitle = playtests.length && playtests.every((t) => t.ai) ? "AI 模擬試玩" : "試玩紀錄";
 export const author = JSON.parse(read("content/author.json"));
 export const hasReflection = existsSync(path("content/final-reflection.md"));
 export const reflection = hasReflection ? md("content/final-reflection.md") : "";

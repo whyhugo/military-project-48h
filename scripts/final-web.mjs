@@ -1,6 +1,6 @@
 // 期末互動網頁的 HTML：開始畫面、五幕選擇、結局、作品說明。
 import { read, readPkg, data, scenes, SITE, REPO, esc, hourOf, linkText, icon, introSvg, collectSources } from "./lib.mjs";
-import { TITLE, TITLE_A, TITLE_B, LIGHT, endings, playtests, author, hasReflection, reflection, midReflection, play, last, statement, endingOf, labelOf, midtermEnding, introTitles, compareTable } from "./final-data.mjs";
+import { TITLE, TITLE_A, TITLE_B, LIGHT, endings, playtests, playtestNotes, playtestTitle, author, hasReflection, reflection, midReflection, play, last, statement, endingOf, labelOf, midtermEnding, introTitles, compareTable, courseTable } from "./final-data.mjs";
 
 const byline = `《${TITLE}》全民國防導論期末作業<br>${esc(author.school)}${author.department ? ` ${esc(author.department)}` : ""} ${esc(author.name)}，${esc(author.date)}`;
 const DESC = "停電斷網的 48 小時，你有五次選擇。每次選完，對照國防部全民安全指引，看看你會走到哪一種結局。";
@@ -144,8 +144,11 @@ ${play.map((s, i) => stepHtml(s, images[i])).join("\n")}
     ${hasReflection ? `<section class="closing" id="final-reflection" data-light="day" aria-labelledby="fr-title">
       <div class="wrap closing__grid"><h2 id="fr-title">期末反思</h2><div class="prose">${reflection}</div></div>
     </section>` : ""}
+    <section class="closing closing--quiet" id="course" data-light="day" aria-labelledby="co-title">
+      <div class="wrap closing__grid"><h2 id="co-title">和課程的連結</h2><div>${courseTable()}</div></div>
+    </section>
     ${playtests.length ? `<section class="closing" id="playtests" data-light="day" aria-labelledby="pt-title">
-      <div class="wrap closing__grid"><h2 id="pt-title">試玩紀錄</h2><div class="testers">${playtests.map((t) => testerHtml(t, "h3")).join("")}</div></div>
+      <div class="wrap closing__grid"><h2 id="pt-title">${playtestTitle}</h2><div class="testers"><p>${esc(playtestNotes.intro)}</p>${playtests.map((t) => testerHtml(t, "h3")).join("")}<div class="prose"><h3>試玩後改了什麼</h3><ul>${playtestNotes.changes.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div></div></div>
     </section>` : ""}
     <section class="closing closing--quiet" id="compare" data-light="day" aria-labelledby="cp-title">
       <div class="wrap closing__grid"><h2 id="cp-title">從期中到期末</h2><div>${compareTable()}<p class="refs__checked"><a href="midterm.html">看期中版《${esc(data.title)}》</a></p></div></div>

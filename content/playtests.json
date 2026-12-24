@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "ai": true,
+    "who": "AI 模擬一：手機成癮，不滑會焦慮",
+    "choices": {
+      "scene-01": "phone",
+      "scene-02": "forward",
+      "scene-03": "enough",
+      "scene-04": "walk",
+      "scene-05": "watch"
+    },
+    "quote": "題目寫「手機沒有網路」，我不確定是只有上不了網，還是電話也打不出去。"
+  },
+  {
+    "ai": true,
+    "who": "AI 模擬二：社團幹部，習慣安排別人",
+    "choices": {
+      "scene-01": "phone",
+      "scene-02": "forward",
+      "scene-03": "grab",
+      "scene-04": "press",
+      "scene-05": "join"
+    },
+    "quote": "選項沒有「幫整層樓買」，我只能選 A，後果卻只寫成我把架子搬空。"
+  },
+  {
+    "ai": true,
+    "who": "AI 模擬三：怕麻煩別人，先自己處理",
+    "choices": {
+      "scene-01": "phone",
+      "scene-02": "ignore",
+      "scene-03": "enough",
+      "scene-04": "walk",
+      "scene-05": "leave"
+    },
+    "quote": "我沒有轉傳，結局仍寫「一則不知道真假的訊息可能已經傳出去」。"
+  }
+]
